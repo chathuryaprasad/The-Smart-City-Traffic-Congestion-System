@@ -1,0 +1,23 @@
+2026-05-08 14:30:06.740 o.a.s.v.ConfigValidation main [INFO] Will use [class org.apache.storm.DaemonConfig, class org.apache.storm.Config] for validation
+2026-05-08 14:30:07.061 o.a.s.z.AclEnforcement main [INFO] SECURITY IS DISABLED NO FURTHER CHECKS...
+2026-05-08 14:30:07.363 o.a.s.m.r.RocksDbStore main [INFO] Opening RocksDB from /apache-storm-2.6.1/storm_rocks, storm.metricstore.rocksdb.create_if_missing=true
+2026-05-08 14:30:07.438 o.a.s.n.NimbusInfo main [INFO] Nimbus figures out its name to 93e94c8c8bd3
+2026-05-08 14:30:07.490 o.a.s.u.Utils main [ERROR] Received error in thread main.. terminating server...
+java.lang.Error: java.io.IOException: Cannot create directory '/storm/data/nimbus'.
+	at org.apache.storm.utils.Utils.handleUncaughtException(Utils.java:666) ~[storm-client-2.6.1.jar:2.6.1]
+	at org.apache.storm.utils.Utils.handleUncaughtException(Utils.java:670) ~[storm-client-2.6.1.jar:2.6.1]
+	at org.apache.storm.utils.Utils.lambda$createDefaultUncaughtExceptionHandler$2(Utils.java:1053) ~[storm-client-2.6.1.jar:2.6.1]
+	at java.base/java.lang.ThreadGroup.uncaughtException(Unknown Source) [?:?]
+	at java.base/java.lang.ThreadGroup.uncaughtException(Unknown Source) [?:?]
+	at java.base/java.lang.Thread.dispatchUncaughtException(Unknown Source) [?:?]
+Caused by: java.io.IOException: Cannot create directory '/storm/data/nimbus'.
+	at org.apache.commons.io.FileUtils.mkdirs(FileUtils.java:2200) ~[commons-io-2.11.0.jar:2.11.0]
+	at org.apache.commons.io.FileUtils.forceMkdir(FileUtils.java:1383) ~[commons-io-2.11.0.jar:2.11.0]
+	at org.apache.storm.utils.ServerConfigUtils.masterLocalDir(ServerConfigUtils.java:59) ~[storm-server-2.6.1.jar:2.6.1]
+	at org.apache.storm.utils.ServerConfigUtils.masterInimbusDir(ServerConfigUtils.java:64) ~[storm-server-2.6.1.jar:2.6.1]
+	at org.apache.storm.daemon.nimbus.Nimbus.<init>(Nimbus.java:555) ~[storm-server-2.6.1.jar:2.6.1]
+	at org.apache.storm.daemon.nimbus.Nimbus.<init>(Nimbus.java:481) ~[storm-server-2.6.1.jar:2.6.1]
+	at org.apache.storm.daemon.nimbus.Nimbus.<init>(Nimbus.java:475) ~[storm-server-2.6.1.jar:2.6.1]
+	at org.apache.storm.daemon.nimbus.Nimbus.launchServer(Nimbus.java:1554) ~[storm-server-2.6.1.jar:2.6.1]
+	at org.apache.storm.daemon.nimbus.Nimbus.launch(Nimbus.java:1579) ~[storm-server-2.6.1.jar:2.6.1]
+	at org.apache.storm.daemon.nimbus.Nimbus.main(Nimbus.java:1584) ~[storm-server-2.6.1.jar:2.6.1]

@@ -1,0 +1,31 @@
+[2026-05-10T07:42:37.750+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-05-10T07:42:38.580+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nightly_traffic_report.generate_daily_report manual__2026-05-10T07:42:18.794149+00:00 [queued]>
+[2026-05-10T07:42:38.692+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nightly_traffic_report.generate_daily_report manual__2026-05-10T07:42:18.794149+00:00 [queued]>
+[2026-05-10T07:42:38.701+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-05-10T07:42:39.542+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): generate_daily_report> on 2026-05-10 07:42:18.794149+00:00
+[2026-05-10T07:42:40.268+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'nightly_traffic_report', 'generate_daily_report', 'manual__2026-05-10T07:42:18.794149+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/nightly_traffic_report.py', '--cfg-path', '/tmp/tmpuzcyisvv']
+[2026-05-10T07:42:40.437+0000] {standard_task_runner.py:91} INFO - Job 10: Subtask generate_daily_report
+[2026-05-10T07:42:40.568+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:62 DeprecationWarning: This process (pid=1359) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-05-10T07:42:40.609+0000] {standard_task_runner.py:64} INFO - Started process 1360 to run task
+[2026-05-10T07:42:44.103+0000] {task_command.py:426} INFO - Running <TaskInstance: nightly_traffic_report.generate_daily_report manual__2026-05-10T07:42:18.794149+00:00 [running]> on host 4a96a751a91a
+[2026-05-10T07:42:45.051+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nightly_traffic_report' AIRFLOW_CTX_TASK_ID='generate_daily_report' AIRFLOW_CTX_EXECUTION_DATE='2026-05-10T07:42:18.794149+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-10T07:42:18.794149+00:00'
+[2026-05-10T07:42:45.071+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-05-10T07:42:45.214+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2026-05-10T07:42:45.260+0000] {base.py:84} INFO - Using connection ID 'traffic_***' for task execution.
+[2026-05-10T07:42:45.340+0000] {sql.py:495} INFO - Running statement: 
+        SELECT
+          sensor_id,
+          date_trunc('hour', (timestamp AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Colombo') AS hour_local,
+          SUM(vehicle_count) AS total_vehicle_count,
+          AVG(avg_speed) AS avg_speed
+        FROM public.traffic
+        WHERE timestamp >= %(start)s AND timestamp < %(end)s
+        GROUP BY sensor_id, hour_local
+        ORDER BY sensor_id, hour_local;
+        , parameters: {'start': '2026-05-10 00:00:00', 'end': '2026-05-11 00:00:00'}
+[2026-05-10T07:42:45.672+0000] {sql.py:504} INFO - Rows affected: 12
+[2026-05-10T07:42:45.693+0000] {python.py:237} INFO - Done. Returned value was: /opt/***/reports/daily_report.csv
+[2026-05-10T07:42:45.701+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-05-10T07:42:46.138+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=nightly_traffic_report, task_id=generate_daily_report, run_id=manual__2026-05-10T07:42:18.794149+00:00, execution_date=20260510T074218, start_date=20260510T074238, end_date=20260510T074246
+[2026-05-10T07:42:46.364+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2026-05-10T07:42:46.454+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

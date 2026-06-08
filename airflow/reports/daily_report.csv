@@ -1,0 +1,13 @@
+date,sensor_id,hour_local,total_vehicle_count,avg_speed,is_peak_hour,intervention_recommended
+2026-05-10,junction_1,2026-05-10 00:00:00+00:00,30687,25.73,True,False
+2026-05-10,junction_1,2026-05-10 01:00:00+00:00,9852,26.89,False,False
+2026-05-10,junction_1,2026-05-10 02:00:00+00:00,30634,25.74,False,False
+2026-05-10,junction_2,2026-05-10 00:00:00+00:00,29691,25.52,True,False
+2026-05-10,junction_2,2026-05-10 01:00:00+00:00,10614,26.44,False,False
+2026-05-10,junction_2,2026-05-10 02:00:00+00:00,29356,25.54,False,False
+2026-05-10,junction_3,2026-05-10 00:00:00+00:00,30327,25.4,True,False
+2026-05-10,junction_3,2026-05-10 01:00:00+00:00,10456,26.22,False,False
+2026-05-10,junction_3,2026-05-10 02:00:00+00:00,29114,25.29,False,False
+2026-05-10,junction_4,2026-05-10 00:00:00+00:00,30003,25.66,False,False
+2026-05-10,junction_4,2026-05-10 01:00:00+00:00,9985,26.65,False,False
+2026-05-10,junction_4,2026-05-10 02:00:00+00:00,31325,26.33,True,True

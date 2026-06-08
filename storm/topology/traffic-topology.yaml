@@ -1,0 +1,28 @@
+name: "traffic-topology"
+
+config:
+  topology.workers: 1
+  topology.message.timeout.secs: 60
+
+spouts:
+  - id: "traffic-spout"
+    className: "org.apache.storm.flux.wrappers.spouts.FluxShellSpout"
+    constructorArgs:
+      - ["python3", "/opt/storm/multilang/traffic_spout.py"]
+      - ["json"]
+    parallelism: 1
+
+bolts:
+  - id: "congestion-bolt"
+    className: "org.apache.storm.flux.wrappers.bolts.FluxShellBolt"
+    constructorArgs:
+      - ["python3", "/opt/storm/multilang/congestion_bolt.py"]
+      - ["processed"]
+    parallelism: 1
+
+streams:
+  - name: "spout --> bolt"
+    from: "traffic-spout"
+    to: "congestion-bolt"
+    grouping:
+      type: SHUFFLE
